@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГдеБензин - Карта АЗС в реальном времени</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gas-pump"></i>
+                    <h1>ГдеБензин</h1>
+                    <span class="tagline">Карта АЗС в реальном времени</span>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-link active">Карта</a>
+                    <a href="#" class="nav-link">О проекте</a>
+                    <a href="#" class="nav-link">Контакты</a>
+                    <button class="btn-login">
+                        <i class="fas fa-user"></i>
+                        Вход
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Поиск города...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="filter-section">
+                    <h3><i class="fas fa-filter"></i> Статус топлива</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" data-filter="available" checked>
+                        <span class="status-dot available"></span>
+                        <span>Есть топливо</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" data-filter="queue" checked>
+                        <span class="status-dot queue"></span>
+                        <span>Очередь</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" data-filter="empty" checked>
+                        <span class="status-dot empty"></span>
+                        <span>Нет топлива</span>
+                    </label>
+                </div>
+
+                <!-- Fuel Type Filter -->
+                <div class="filter-section">
+                    <h3><i class="fas fa-oil-can"></i> Тип топлива</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" data-fuel="ai92" checked>
+                        <span>АИ-92</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" data-fuel="ai95" checked>
+                        <span>АИ-95</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" data-fuel="diesel" checked>
+                        <span>Дизель</span>
+                    </label>
+                </div>
+
+                <!-- Add Station Button -->
+                <button class="btn-add-station" id="addStationBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Добавить АЗС
+                </button>
+
+                <!-- Nearby Stations -->
+                <div class="stations-list">
+                    <h3><i class="fas fa-location-dot"></i> Ближайшие АЗС</h3>
+                    <div id="stationsList" class="stations-container">
+                        <!-- Stations will be loaded here -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map" class="map"></div>
+                <button class="btn-locate" title="Мое местоположение">
+                    <i class="fas fa-crosshairs"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Station -->
+    <div class="modal" id="addStationModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Добавить АЗС</h2>
+            <form class="form" id="addStationForm">
+                <div class="form-group">
+                    <label>Название АЗС</label>
+                    <input type="text" id="stationName" placeholder="Например: АЗС Роснефть №1" required>
+                </div>
+                <div class="form-group">
+                    <label>Адрес</label>
+                    <input type="text" id="stationAddress" placeholder="Ул. Кутузова, 15" required>
+                </div>
+                <div class="form-group">
+                    <label>Статус топлива</label>
+                    <select id="stationStatus" required>
+                        <option value="">Выберите статус</option>
+                        <option value="available">Есть топливо</option>
+                        <option value="queue">Очередь</option>
+                        <option value="empty">Нет топлива</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Доступные типы топлива</label>
+                    <div class="fuel-checkboxes">
+                        <label>
+                            <input type="checkbox" name="fuel" value="ai92" checked>
+                            АИ-92
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fuel" value="ai95" checked>
+                            АИ-95
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fuel" value="diesel">
+                            Дизель
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="stationComment" placeholder="Дополнительная информация..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check"></i>
+                    Добавить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Station Details Modal -->
+    <div class="modal" id="stationDetailsModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="stationDetails"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
