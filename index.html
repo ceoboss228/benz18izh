@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ГдеБензин - Карта АЗС в реальном времени</title>
+    <title>ГдеБензин Ижевск - Карта АЗС в реальном времени</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -16,16 +16,12 @@
                 <div class="logo">
                     <i class="fas fa-gas-pump"></i>
                     <h1>ГдеБензин</h1>
-                    <span class="tagline">Карта АЗС в реальном времени</span>
+                    <span class="tagline">Карта АЗС Ижевска</span>
                 </div>
                 <nav class="nav">
                     <a href="#" class="nav-link active">Карта</a>
                     <a href="#" class="nav-link">О проекте</a>
                     <a href="#" class="nav-link">Контакты</a>
-                    <button class="btn-login">
-                        <i class="fas fa-user"></i>
-                        Вход
-                    </button>
                 </nav>
             </div>
         </header>
@@ -34,7 +30,7 @@
             <!-- Sidebar -->
             <aside class="sidebar">
                 <div class="search-box">
-                    <input type="text" class="search-input" placeholder="Поиск города...">
+                    <input type="text" class="search-input" placeholder="Поиск АЗС...">
                     <button class="search-btn"><i class="fas fa-search"></i></button>
                 </div>
 
@@ -113,6 +109,10 @@
                 <div class="form-group">
                     <label>Адрес</label>
                     <input type="text" id="stationAddress" placeholder="Ул. Кутузова, 15" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="stationPhone" placeholder="+7 (3412) XX-XX-XX" required>
                 </div>
                 <div class="form-group">
                     <label>Статус топлива</label>
